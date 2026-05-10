@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바른걸음연구소 청주지웰점</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:       #F8F4EE;
+      --ivory:       #FAF8F4;
+      --wood-light:  #C9A97A;
+      --wood-mid:    #A07850;
+      --wood-deep:   #6B4C2A;
+      --wood-dark:   #3E2A14;
+      --border:      #DDD0BE;
+      --text-main:   #2C1E10;
+      --text-sub:    #7A6248;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--ivory);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 16px rgba(62,42,20,0.07);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-phone {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .header-phone:hover { color: var(--wood-mid); }
+    .header-phone svg { flex-shrink: 0; color: var(--wood-light); }
+
+    .header-divider { width: 1px; height: 18px; background: var(--border); }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      background: var(--wood-deep);
+      color: #FBF5EC;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--wood-dark); transform: translateY(-1px); }
+    .header-cta svg { flex-shrink: 0; }
+
+    /* ── HERO SCROLL SECTION ── */
+    .hero-section {
+      position: relative;
+      height: 280vh;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* 캔버스: 전체 덮기 */
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 그라디언트 오버레이 */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(30,18,8,0.28) 0%,
+          rgba(30,18,8,0.10) 35%,
+          rgba(30,18,8,0.15) 65%,
+          rgba(30,18,8,0.62) 100%
+        );
+      pointer-events: none;
+    }
+
+    /* 콘텐츠 */
+    .hero-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0 28px 72px;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      background: rgba(201,169,122,0.22);
+      border: 1px solid rgba(201,169,122,0.55);
+      border-radius: 20px;
+      color: var(--wood-light);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-headline {
+      font-size: clamp(26px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.28;
+      color: #FBF5EC;
+      text-shadow: 0 2px 18px rgba(20,10,4,0.55);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .hero-sub {
+      font-size: clamp(13px, 2vw, 17px);
+      font-weight: 400;
+      color: rgba(251,245,236,0.80);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      word-break: keep-all;
+    }
+
+    .hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 32px;
+      background: var(--wood-deep);
+      color: #FBF5EC;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(62,42,20,0.45);
+    }
+    .hero-cta-btn:hover {
+      background: var(--wood-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(62,42,20,0.55);
+    }
+
+    /* 스크롤 인디케이터 */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 72px;
+      right: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(251,245,236,0.55);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .scroll-track {
+      width: 2px;
+      height: 52px;
+      background: rgba(201,169,122,0.25);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .scroll-fill {
+      width: 100%;
+      height: 0%;
+      background: var(--wood-light);
+      border-radius: 2px;
+      transition: height 0.05s linear;
+    }
+
+    /* 로딩 오버레이 */
+    .hero-loader {
+      position: absolute;
+      inset: 0;
+      background: var(--wood-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 10;
+      transition: opacity 0.6s ease;
+    }
+    .hero-loader.hidden { opacity: 0; pointer-events: none; }
+
+    .loader-bar {
+      width: 140px;
+      height: 2px;
+      background: rgba(201,169,122,0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .loader-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--wood-light);
+      border-radius: 2px;
+      transition: width 0.1s linear;
+    }
+    .loader-text {
+      color: rgba(201,169,122,0.7);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    /* 모바일 */
+    @media (max-width: 600px) {
+      .header-inner { padding: 0 18px; height: 62px; }
+      .logo img { height: 34px; }
+      .header-phone .phone-label { display: none; }
+      .header-cta { padding: 9px 16px; font-size: 13px; }
+      .hero-content { padding: 0 20px 56px; }
+      .hero-cta-btn { padding: 14px 24px; font-size: 15px; width: 100%; justify-content: center; }
+      .scroll-indicator { right: 16px; }
+    }
+
+    /* ── 이하 섹션 placeholder ── */
+    .placeholder {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      font-size: 15px;
+      background: var(--ivory);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <a href="#">
+          <img src="LO.png" alt="바른걸음연구소" />
+        </a>
+      </div>
+      <div class="header-right">
+        <a href="tel:01029768877" class="header-phone">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12 19.79 19.79 0 0 1 1.15 3.18 2 2 0 0 1 3.12 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/>
+          </svg>
+          <span class="phone-label">010-2976-8877</span>
+        </a>
+        <div class="header-divider"></div>
+        <a href="#" class="header-cta" data-scroll-to="form">
+          무료 체험 신청
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SCROLL ANIMATION -->
+  <section class="hero-section" id="hero">
+    <div class="hero-sticky">
+
+      <!-- 로딩 화면 -->
+      <div class="hero-loader" id="heroLoader">
+        <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+        <p class="loader-text">로딩 중…</p>
+      </div>
+
+      <!-- 프레임 캔버스 -->
+      <canvas id="heroCanvas"></canvas>
+
+      <!-- 오버레이 -->
+      <div class="hero-overlay"></div>
+
+      <!-- 텍스트 콘텐츠 -->
+      <div class="hero-content">
+        <p class="hero-badge">청주지웰점 &nbsp;·&nbsp; 소규모 프라이빗</p>
+        <h1 class="hero-headline">
+          허리·무릎이 아파서<br>
+          병원을 다녀봤지만,<br>
+          왜 계속 재발하는지<br>
+          모르셨나요?
+        </h1>
+        <p class="hero-sub">
+          통증의 원인은 '아픈 부위'가 아닌 '움직임의 패턴'에 있습니다.<br>
+          발부터 전신을 분석하는 바른걸음연구소가 그 이유를 찾아드립니다.
+        </p>
+        <a href="#" class="hero-cta-btn" data-scroll-to="form">
+          지금 무료 체험 신청하기
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- 스크롤 인디케이터 -->
+      <div class="scroll-indicator">
+        <div class="scroll-track">
+          <div class="scroll-fill" id="scrollFill"></div>
+        </div>
+        <span>scroll</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 이하 섹션 -->
+  <div class="placeholder" id="form">다음 섹션</div>
+
+  <script>
+    (() => {
+      const TOTAL = 64;
+      const canvas     = document.getElementById('heroCanvas');
+      const ctx        = canvas.getContext('2d', { alpha: false });
+      const hero       = document.getElementById('hero');
+      const loader     = document.getElementById('heroLoader');
+      const fillBar    = document.getElementById('loaderFill');
+      const scrollFill = document.getElementById('scrollFill');
+
+      /* ── 프레임 배열 (resize보다 먼저 선언) ── */
+      const images = [];
+      let loaded = 0;
+      let curFrame = 0, targetFrame = 0;
+      let rafId = null;
+
+      /* ── 커버 드로우 ── */
+      function draw(img) {
+        if (!img || img.naturalWidth === 0) return;
+        const cw = canvas.width, ch = canvas.height;
+        const scale = Math.max(cw / 720, ch / 1280);
+        const sw = 720 * scale, sh = 1280 * scale;
+        ctx.drawImage(img, (cw - sw) / 2, (ch - sh) / 2, sw, sh);
+      }
+
+      /* ── 캔버스 크기 ── */
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+        if (images[curFrame]?.naturalWidth > 0) draw(images[curFrame]);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function pad(n) { return String(n).padStart(4, '0'); }
+
+      function countLoad() {
+        loaded++;
+        fillBar.style.width = Math.round(loaded / TOTAL * 100) + '%';
+      }
+
+      /* 첫 프레임: 로드 즉시 그리고 loader 제거 */
+      const first = new Image();
+      first.onload = () => {
+        draw(first);
+        loader.classList.add('hidden');
+        countLoad();
+      };
+      first.onerror = () => { loader.classList.add('hidden'); countLoad(); };
+      first.src = 'frames/frame_0001.webp';
+      images.push(first);
+
+      /* 나머지 프레임 병렬 로드 */
+      for (let i = 2; i <= TOTAL; i++) {
+        const img = new Image();
+        img.onload = img.onerror = countLoad;
+        img.src = `frames/frame_${pad(i)}.webp`;
+        images.push(img);
+      }
+
+      /* 안전 fallback: 5초 후 강제 숨김 */
+      setTimeout(() => loader.classList.add('hidden'), 5000);
+
+      /* ── 스크롤 진행도 ── */
+      function getProgress() {
+        const travel = hero.offsetHeight - window.innerHeight;
+        if (travel <= 0) return 0;
+        return Math.max(0, Math.min(1, (window.scrollY - hero.offsetTop) / travel));
+      }
+
+      function onScroll() {
+        const p = getProgress();
+        targetFrame = Math.min(TOTAL - 1, Math.floor(p * TOTAL));
+        scrollFill.style.height = (p * 100) + '%';
+        if (!rafId) rafId = requestAnimationFrame(render);
+      }
+
+      /* ── rAF 렌더 ── */
+      function render() {
+        rafId = null;
+        if (curFrame === targetFrame) return;
+        const diff = targetFrame - curFrame;
+        curFrame = Math.max(0, Math.min(TOTAL - 1, curFrame + Math.sign(diff) * Math.min(Math.abs(diff), 3)));
+        draw(images[curFrame]);
+        if (curFrame !== targetFrame) rafId = requestAnimationFrame(render);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* ── CTA 버튼 스크롤 ── */
+      document.querySelectorAll('[data-scroll-to]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          const target = document.getElementById(btn.dataset.scrollTo);
+          if (!target) return;
+          const HEADER_H = document.querySelector('.site-header').offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - HEADER_H;
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
